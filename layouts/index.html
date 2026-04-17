@@ -1,0 +1,61 @@
+{{ define "main" }}
+<div class="container">
+
+  {{ $posts := where .Site.RegularPages "Section" "posts" }}
+  {{ $posts = $posts.ByDate.Reverse }}
+
+  {{ with index $posts 0 }}
+  <section class="hero">
+    <a href="{{ .RelPermalink }}" class="hero-link">
+      {{ with .Params.cover_image }}
+      <div class="hero-image" style="background-image: url('{{ . }}')"></div>
+      {{ else }}
+      <div class="hero-image hero-image--placeholder"></div>
+      {{ end }}
+      <div class="hero-content">
+        {{ with .Params.category }}
+        <span class="tag">{{ . }}</span>
+        {{ end }}
+        <h1 class="hero-title">{{ .Title }}</h1>
+        <p class="hero-summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary }}{{ end }}</p>
+        <div class="meta">
+          {{ with .Params.author }}<span>{{ . }}</span> &middot; {{ end }}
+          <time>{{ .Date.Format "January 2, 2006" }}</time>
+        </div>
+      </div>
+    </a>
+  </section>
+  {{ end }}
+
+  {{ if gt (len $posts) 1 }}
+  <section class="latest">
+    <h2 class="section-heading">Latest Stories</h2>
+    <div class="card-grid">
+      {{ range after 1 $posts }}
+      <article class="card">
+        <a href="{{ .RelPermalink }}" class="card-link">
+          {{ with .Params.cover_image }}
+          <div class="card-image" style="background-image: url('{{ . }}')"></div>
+          {{ else }}
+          <div class="card-image card-image--placeholder"></div>
+          {{ end }}
+          <div class="card-body">
+            {{ with .Params.category }}
+            <span class="tag tag--small">{{ . }}</span>
+            {{ end }}
+            <h3 class="card-title">{{ .Title }}</h3>
+            <p class="card-summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | truncate 120 }}{{ end }}</p>
+            <div class="meta meta--small">
+              {{ with .Params.author }}<span>{{ . }}</span> &middot; {{ end }}
+              <time>{{ .Date.Format "Jan 2, 2006" }}</time>
+            </div>
+          </div>
+        </a>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+</div>
+{{ end }}

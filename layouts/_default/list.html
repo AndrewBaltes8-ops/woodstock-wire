@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="container">
+  <h1 class="page-title">{{ .Title }}</h1>
+
+  {{ $posts := .Pages.ByDate.Reverse }}
+
+  {{ if $posts }}
+  <div class="card-grid card-grid--full">
+    {{ range $posts }}
+    <article class="card">
+      <a href="{{ .RelPermalink }}" class="card-link">
+        {{ with .Params.cover_image }}
+        <div class="card-image" style="background-image: url('{{ . }}')"></div>
+        {{ else }}
+        <div class="card-image card-image--placeholder"></div>
+        {{ end }}
+        <div class="card-body">
+          {{ with .Params.category }}
+          <span class="tag tag--small">{{ . }}</span>
+          {{ end }}
+          <h3 class="card-title">{{ .Title }}</h3>
+          <p class="card-summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | truncate 120 }}{{ end }}</p>
+          <div class="meta meta--small">
+            {{ with .Params.author }}<span>{{ . }}</span> &middot; {{ end }}
+            <time>{{ .Date.Format "Jan 2, 2006" }}</time>
+          </div>
+        </div>
+      </a>
+    </article>
+    {{ end }}
+  </div>
+  {{ else }}
+  <p class="empty-state">No stories yet — check back soon.</p>
+  {{ end }}
+</div>
+{{ end }}

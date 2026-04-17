@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  {{ $css := resources.Get "css/main.css" | minify }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
+  {{ partial "netlify-identity.html" . }}
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="site-logo">The Woodstock Wire</a>
+    <nav class="site-nav">
+      <a href="/">Home</a>
+      <a href="/categories/local-news/">Local News</a>
+      <a href="/categories/community/">Community</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<main class="site-main">
+  {{ block "main" . }}{{ end }}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">The Woodstock Wire</p>
+    <p class="footer-tagline">{{ .Site.Params.description }}</p>
+    <div class="footer-social">
+      <a href="{{ .Site.Params.facebook }}" target="_blank" rel="noopener">Facebook</a>
+      <a href="{{ .Site.Params.instagram }}" target="_blank" rel="noopener">Instagram</a>
+      <a href="{{ .Site.Params.twitter }}" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <p class="footer-copy">&copy; {{ now.Format "2006" }} The Woodstock Wire. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelector('.nav-toggle').addEventListener('click', function() {
+    document.querySelector('.site-nav').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

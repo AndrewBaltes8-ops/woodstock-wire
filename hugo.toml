@@ -1,0 +1,15 @@
+baseURL = "https://example.com"
+languageCode = "en-us"
+title = "The Woodstock Wire"
+
+[taxonomies]
+  category = "categories"
+
+[params]
+  description = "Local news for the Woodstock community."
+  facebook = "https://facebook.com"
+  instagram = "https://instagram.com"
+  twitter = "https://x.com"
+
+[markup.goldmark.renderer]
+  unsafe = true
